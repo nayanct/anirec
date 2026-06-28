@@ -50,12 +50,12 @@ body{font-family:var(--f);background:var(--bg);color:var(--t1);-webkit-font-smoo
     <input id="search" class="search-input" type="search" placeholder="Search…" autocomplete="off" spellcheck="false">
   </div>
 </nav>
-<div class="watch-note"><strong>Watch order:</strong> The Peak anime section should be watched in order. The Good and Their Alright categories can be watched in any order.</div>
+<div class="watch-note"><strong>Watch order:</strong> The Peak anime section should be watched in order. The Good and They're Alright categories can be watched in any order.</div>
 <section class="section" id="peak"><div class="section-inner"><div class="section-head"><div class="section-row"><h2 class="section-title">Peak</h2><span class="tier-badge peak">Top Tier</span><span class="section-count" id="peak-count"></span></div><p class="section-desc">The best of the list.</p></div><div class="grid" id="peak-grid"></div></div></section>
 <div class="divider"></div>
 <section class="section section--alt" id="good"><div class="section-inner"><div class="section-head"><div class="section-row"><h2 class="section-title">Good</h2><span class="tier-badge good">Still Recommend</span><span class="section-count" id="good-count"></span></div><p class="section-desc">Still worth watching.</p></div><div class="grid" id="good-grid"></div></div></section>
 <div class="divider"></div>
-<section class="section" id="maybe"><div class="section-inner"><div class="section-head"><div class="section-row"><h2 class="section-title">Their Alright</h2><span class="tier-badge maybe">Their Alright</span><span class="section-count" id="maybe-count"></span></div><p class="section-desc">Their alright.</p></div><div class="grid" id="maybe-grid"></div></div></section>
+<section class="section" id="maybe"><div class="section-inner"><div class="section-head"><div class="section-row"><h2 class="section-title">They're Alright</h2><span class="tier-badge maybe">They're Alright</span><span class="section-count" id="maybe-count"></span></div><p class="section-desc">They're alright.</p></div><div class="grid" id="maybe-grid"></div></div></section>
 <footer class="footer"><p>★ Scores from MyAnimeList</p></footer>
 <script>
 const PEAK=[
@@ -112,7 +112,8 @@ const GOOD=[
   {t:"Ride Your Wave",ty:"Movie · Romance",n:"Romance/drama movie.",tags:["romance","drama","movie"],s:"7.75"},
   {t:"Her Blue Sky",ty:"Movie · Drama",n:"Drama/romance movie with a music theme.",tags:["drama","romance","movie"],s:"7.79"},
   {t:"HELLO WORLD",ty:"Movie · Romance",n:"Sci-fi romance movie.",tags:["romance","sci-fi","movie"],s:"7.61"},
-  {t:"To Every You I've Loved Before",ty:"Movie · Romance",n:"Sci-fi romance. Related concept to HELLO WORLD.",tags:["romance","sci-fi","movie"],s:"7.06"}
+  {t:"To Every You I've Loved Before",ty:"Movie · Romance",n:"Sci-fi romance. Related concept to HELLO WORLD.",tags:["romance","sci-fi","movie"],s:"7.06"},
+  {t:"Tomo-chan Is a Girl!",ty:"Series · Romance",n:"Romance/comedy series.",tags:["romance","comedy","school","series"],s:"7.76"}
 ];
 const MAYBE=[
   {t:"Rascal Does Not Dream of Bunny Girl Senpai",ty:"Series · Romance",n:"Better than it sounds.",tags:["romance","drama","series"],s:"8.35"},
@@ -120,7 +121,6 @@ const MAYBE=[
   {t:"Tamako -love story-",ty:"Movie · Romance",n:"Short romance movie.",tags:["romance","movie"],s:"8.15"},
   {t:"My Love Story with Yamada-kun at Lv999",ty:"Series · Romance",n:"Romance/comedy with a gaming theme.",tags:["romance","comedy","series"],s:"7.83"},
   {t:"The Anthem of the Heart",ty:"Movie · Drama",n:"Drama/romance movie with music.",tags:["drama","romance","movie"],s:"7.87"},
-  {t:"Tomo-chan Is a Girl!",ty:"Series · Romance",n:"Romance/comedy series.",tags:["romance","comedy","school","series"],s:"7.76"},
   {t:"More than a Married Couple, but Not Lovers.",ty:"Series · Romance",n:"Romance/comedy series.",tags:["romance","comedy","series"],s:"7.49"},
   {t:"The Girl Downstairs",ty:"Series · Romance",n:"Long romance/drama series.",tags:["romance","drama","series"],s:"7.45"}
 ];
@@ -128,7 +128,7 @@ const HIDE=new Set(["series","movie","school","wholesome","intense","quiet","bea
 function dt(tags){return tags.filter(t=>!HIDE.has(t));}
 function mc(item,tier){
   const div=document.createElement("div");div.className="card";div.dataset.title=item.t.toLowerCase();
-  const lb={peak:"★ Peak",good:"✦ Good",maybe:"◦ Their Alright"};
+  const lb={peak:"★ Peak",good:"✦ Good",maybe:"◦ They're Alright"};
   const sh=dt(item.tags);
   div.innerHTML=`<div class="card-top"><span class="card-badge ${tier}">${lb[tier]}</span><span class="card-score"><span class="card-score-star">★</span>${item.s}&thinsp;<span class="card-score-mal">MAL</span></span></div><div class="card-title">${item.t}</div><div class="card-type">${item.ty}</div><div class="card-note">${item.n}</div>${sh.length?`<div class="card-tags">${sh.map(t=>`<span class="tag">${t}</span>`).join("")}</div>`:""}`;
   return div;
